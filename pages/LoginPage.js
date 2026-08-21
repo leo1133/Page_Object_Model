@@ -9,15 +9,23 @@ export class LoginPage {
     this.page = page;
 
     // Form Inputs & Links
-    this.emailInput = page.getByRole("textbox", { name: "メール/ID" });
-    this.passwordInput = page.getByRole("textbox", { name: "パスワード" });
-    this.loginButton = page.getByRole("button", { name: "ログイン" });
-    this.forgotPasswordLink = page.getByRole("link", { name: "パスワードを忘れた方" });
+    this.emailInput = page.getByRole("textbox", {
+      name: loginData.items.email,
+    });
+    this.passwordInput = page.getByRole("textbox", {
+      name: loginData.items.password,
+    });
+    this.loginButton = page.getByRole("button", {
+      name: loginData.items.loginButton,
+    });
+    this.forgotPasswordLink = page.getByRole("link", {
+      name: loginData.items.forgotPassword,
+    });
 
-    // --- Bổ sung các locator báo lỗi còn thiếu ở đây ---
-    this.emailErrorMsg = page.getByText("メール/IDは空欄にできません。");
-    this.passwordErrorMsg = page.getByText("パスワードは空欄にできません。");
-    this.toastErrorMsg = page.getByText("メールアドレス・ID");
+    // --- message errors ---
+    this.emailErrorMsg = page.getByText(loginData.messages.emailRequired);
+    this.passwordErrorMsg = page.getByText(loginData.messages.passwordRequired);
+    this.toastErrorMsg = page.getByText(loginData.messages.invalidCredentials);
   }
   // --- Actions ---
   async goto() {

@@ -19,70 +19,178 @@ test.describe("Login & Authentication Tests", () => {
   });
 
   /** Validation test case
-   * Validate email field 
+   * Validate email field
    */
   test("Case 2: Test nhập email là chữ", async ({ page }) => {
-    await loginPage.emailInput.fill(loginData.validateEmail.alphabet)
-    await expect(loginPage.emailInput).toHaveValue(loginData.validateEmail.alphabet);
+    await loginPage.emailInput.fill(loginData.validateEmail.alphabet);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.alphabet,
+    );
   });
 
   test("Case 3: Test nhập email là số", async ({ page }) => {
-    await loginPage.emailInput.fill(loginData.validateEmail.numberic)
-    await expect(loginPage.emailInput).toHaveValue(loginData.validateEmail.numberic);
+    await loginPage.emailInput.fill(loginData.validateEmail.numeric);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.numeric,
+    );
+  });
+
+  test("Case 4: Test nhập email là ký tự đặc biệt", async ({ page }) => {
+    await loginPage.emailInput.fill(loginData.validateEmail.specialCharacters);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.specialCharacters,
+    );
+  });
+
+  test("Case 5: Test nhập email có khoảng trắng ở đầu cuối", async ({
+    page,
+  }) => {
+    await loginPage.emailInput.fill(loginData.validateEmail.spaceBeginEnd);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.spaceBeginEnd,
+    );
+  });
+
+  test("Case 6: Test nhập email có khoảng trắng ở giữa", async ({ page }) => {
+    await loginPage.emailInput.fill(loginData.validateEmail.spaceBetween);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.spaceBetween,
+    );
+  });
+
+  test("Case 7: Test nhập email không có ký tự @", async ({ page }) => {
+    await loginPage.emailInput.fill(loginData.validateEmail.missingAt);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.missingAt,
+    );
+  });
+
+  test("Case 8: Test nhập email không có miền", async ({ page }) => {
+    await loginPage.emailInput.fill(loginData.validateEmail.missingDomain);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.missingDomain,
+    );
+  });
+
+  test("Case 9: Test nhập email không username", async ({ page }) => {
+    await loginPage.emailInput.fill(loginData.validateEmail.missingLocalPart);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.missingLocalPart,
+    );
+  });
+
+  test("Case 10: Test nhập email có 2 ký tự @", async ({ page }) => {
+    await loginPage.emailInput.fill(loginData.validateEmail.duplicateAt);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.duplicateAt,
+    );
+  });
+
+  test("Case 11: Test nhập email có miền không hợp lệ", async ({ page }) => {
+    await loginPage.emailInput.fill(loginData.validateEmail.invalidDomain);
+    await expect(loginPage.emailInput).toHaveValue(
+      loginData.validateEmail.invalidDomain,
+    );
   });
 
   /**
    * Validate password field
    */
-  test("Case 14: Test nhập password là chữ", async ({ page }) => {
-    await loginPage.passwordInput.fill(loginData.validatePassword.alphabet)
-    await expect(loginPage.passwordInput).toHaveValue(loginData.validatePassword.alphabet);
+  test("Case 12: Test nhập password là chữ", async ({ page }) => {
+    await loginPage.passwordInput.fill(loginData.validatePassword.alphabet);
+    await expect(loginPage.passwordInput).toHaveValue(
+      loginData.validatePassword.alphabet,
+    );
   });
 
-  test("Case 15: Test nhập password là số", async ({ page }) => {
-    await loginPage.passwordInput.fill(loginData.validatePassword.numberic)
-    await expect(loginPage.passwordInput).toHaveValue(loginData.validatePassword.numberic);
+  test("Case 13: Test nhập password là số", async ({ page }) => {
+    await loginPage.passwordInput.fill(loginData.validatePassword.numeric);
+    await expect(loginPage.passwordInput).toHaveValue(
+      loginData.validatePassword.numeric,
+    );
   });
 
-  test("Case 16: Test nhập password có ký tự đặc biệt", async ({ page }) => {
-    await loginPage.passwordInput.fill(loginData.validatePassword.specialCharacters)
-    await expect(loginPage.passwordInput).toHaveValue(loginData.validatePassword.specialCharacters);
+  test("Case 14: Test nhập password có ký tự đặc biệt", async ({ page }) => {
+    await loginPage.passwordInput.fill(
+      loginData.validatePassword.specialCharacters,
+    );
+    await expect(loginPage.passwordInput).toHaveValue(
+      loginData.validatePassword.specialCharacters,
+    );
   });
 
-  test("Case 17: Test nhập password có khoảng trắng ở đầu cuối", async ({ page }) => {
-    await loginPage.passwordInput.fill(loginData.validatePassword.spaceBeginEnd)
-    await expect(loginPage.passwordInput).toHaveValue(loginData.validatePassword.spaceBeginEnd);
+  test("Case 15: Test nhập password có khoảng trắng ở đầu cuối", async ({
+    page,
+  }) => {
+    await loginPage.passwordInput.fill(
+      loginData.validatePassword.spaceBeginEnd,
+    );
+    await expect(loginPage.passwordInput).toHaveValue(
+      loginData.validatePassword.spaceBeginEnd,
+    );
   });
 
-  test("Case 18: Test nhập password có khoảng trắng", async ({ page }) => {
-    await loginPage.passwordInput.fill(loginData.validatePassword.space)
-    await expect(loginPage.passwordInput).toHaveValue(loginData.validatePassword.space);
+  test("Case 16: Test nhập password có khoảng trắng", async ({ page }) => {
+    await loginPage.passwordInput.fill(loginData.validatePassword.space);
+    await expect(loginPage.passwordInput).toHaveValue(
+      loginData.validatePassword.space,
+    );
   });
 
-  test("Case 19: Test nhập password quá dài", async ({ page }) => {
-    await loginPage.passwordInput.fill(loginData.validatePassword.longPassword)
-    await expect(loginPage.passwordInput).toHaveValue(loginData.validatePassword.longPassword);
+  test("Case 17: Test nhập password quá dài", async ({ page }) => {
+    await loginPage.passwordInput.fill(loginData.validatePassword.longPassword);
+    await expect(loginPage.passwordInput).toHaveValue(
+      loginData.validatePassword.longPassword,
+    );
   });
 
-  // Bussiness test case: test business logic
-  test("Case 20: Để trống email", async ({ page }) => {
-    await loginPage.login("", loginData.credentials.valid.password);
+  // Business test case: test business logic
+  test("Case 18: Để trống email", async ({ page }) => {
+    await loginPage.login(
+      loginData.validateEmail.emptyEmail,
+      loginData.credentials.validEmail.password,
+    );
     await loginPage.verifyEmailError(loginData.messages.emailRequired);
   });
 
-  test("Case 21: Để trống mật khẩu", async ({ page }) => {
-    await loginPage.login(loginData.credentials.valid.email, "");
+  test("Case 19: Để trống mật khẩu", async ({ page }) => {
+    await loginPage.login(
+      loginData.credentials.validEmail.email,
+      loginData.validatePassword.emptyPassword,
+    );
     await loginPage.verifyPasswordError(loginData.messages.passwordRequired);
   });
 
-  test("Case 22: Để trống email và mật khẩu", async ({ page }) => {
-    await loginPage.login("", "");
+  test("Case 20: Để trống email và mật khẩu", async ({ page }) => {
+    await loginPage.login(
+      loginData.validateEmail.emptyEmail,
+      loginData.validatePassword.emptyPassword,
+    );
     await loginPage.verifyEmailError(loginData.messages.emailRequired);
     await loginPage.verifyPasswordError(loginData.messages.passwordRequired);
   });
 
-  test("Case 23: Nhập sai email", async ({ page }) => {
-    await loginPage.login(loginData.credentials.invalidEmail.email, loginData.credentials.validEmail.password);
+  test("Case 21: Nhập sai email", async ({ page }) => {
+    await loginPage.login(
+      loginData.credentials.invalidEmail.email,
+      loginData.credentials.validEmail.password,
+    );
+    await loginPage.verifyToastError(loginData.messages.invalidCredentials);
+  });
+
+  test("Case 22: Đăng nhập sai password", async ({ page }) => {
+    await loginPage.login(
+      loginData.credentials.validEmail.email,
+      loginData.credentials.invalidPassword.password,
+    );
+    await loginPage.verifyToastError(loginData.messages.invalidCredentials);
+  });
+
+  test("Case 23: Đăng nhập sai cả email và password", async ({ page }) => {
+    await loginPage.login(
+      loginData.credentials.invalidEmail.email,
+      loginData.credentials.invalidPassword.password,
+    );
     await loginPage.verifyToastError(loginData.messages.invalidCredentials);
   });
 
@@ -94,19 +202,34 @@ test.describe("Login & Authentication Tests", () => {
 
     // Xác nhận đã chuyển hướng vào trang Admin thành công
     await expect(
-      page.getByRole("listitem").filter({ hasText: "ホーム" }),
+      page
+        .getByRole("listitem")
+        .filter({ hasText: loginData.credentials.validEmail.textLoginSuccess }),
     ).toBeVisible();
   });
 
   test("Case 25: Đăng nhập thành công với ID", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.validID.email,
+      loginData.credentials.validID.ID,
       loginData.credentials.validID.password,
     );
 
     // Xác nhận đã chuyển hướng vào trang Admin thành công
     await expect(
-      page.getByRole("listitem").filter({ hasText: "ホーム" }),
+      page
+        .getByRole("listitem")
+        .filter({ hasText: loginData.credentials.validID.textLoginSuccess }),
+    ).toBeVisible();
+  });
+
+  test("Case 26: Kiểm tra khi click hyperlink Forgot password", async ({
+    page,
+  }) => {
+    await page
+      .getByRole("link", { name: loginData.items.forgotPassword })
+      .click();
+    await expect(
+      page.getByText(loginData.forgotPasswordScreen.title, { exact: true }),
     ).toBeVisible();
   });
 });

@@ -3,26 +3,42 @@
 export const loginData = {
   baseUrl: "/sign-in",
 
-  // validate email 
+  // Quản lý các chuỗi văn bản trên giao diện (UI Labels & Messages)
+  items: {
+    email: "メール/ID",
+    password: "パスワード",
+    loginButton: "ログイン",
+    forgotPassword: "パスワードを忘れた方",
+  },
+
+  forgotPasswordScreen: {
+    title: "パスワード忘れ",
+  },
+
+  // validate email
   validateEmail: {
+    emptyEmail: "",
     alphabet: "email",
-    numberic: "123456",
-    spaceBeginEnd: " email ",
-    spaceBetween: "admin @admin.com",
-    missingAt: "admin.admin.com",
-    missingDomain: "admin@admin",
-    missingTopLevelDomain: "admin@admin.", missingLocalPart: "@admin.com",
-    duplicateAt: "admin@@admin.com",
+    numeric: "123456",
+    specialCharacters: "!@#$%^&*()_+=-[]{}|\\;:",
+    spaceBeginEnd: " admin@domain.com ",
+    spaceBetween: "admin @domain.com",
+    missingAt: "admindomain.com",
+    missingDomain: "admin@",
+    missingLocalPart: "@domain.com",
+    duplicateAt: "admin@@domain.com",
+    invalidDomain: "admin@admin",
   },
 
   // validate password
   validatePassword: {
+    emptyPassword: "",
     alphabet: "password",
-    numberic: "123456",
+    numeric: "123456",
     specialCharacters: "password#$",
     spaceBeginEnd: "  password  ",
     space: "password with space",
-    longPassword: "[PASSWORD]"
+    longPassword: "[PASSWORD]",
   },
 
   // Tài khoản test
@@ -30,11 +46,13 @@ export const loginData = {
     validEmail: {
       email: "admin@admin.com",
       password: "!Ch4ng3Th1sP4ssW0rd!",
+      textLoginSuccess: "ホーム",
     },
 
     validID: {
-      email: "admin",
+      ID: "admin",
       password: "!Ch4ng3Th1sP4ssW0rd!",
+      textLoginSuccess: "ホーム",
     },
 
     invalidEmail: {
@@ -52,6 +70,7 @@ export const loginData = {
   messages: {
     emailRequired: "メール/IDは空欄にできません。",
     passwordRequired: "パスワードは空欄にできません。",
-    invalidCredentials: "メールアドレス・IDまたはパスワードが一致しません。もう一度入力してください。",
+    invalidCredentials:
+      "メールアドレス・IDまたはパスワードが一致しません。もう一度入力してください。",
   },
 };
