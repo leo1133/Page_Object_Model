@@ -29,7 +29,7 @@ export class LoginPage {
   }
   // --- Actions ---
   async goto() {
-    await this.page.goto(loginData.url, { waitUntil: "domcontentloaded" });
+    await this.page.goto(loginData.url);
   }
 
   async login(account, password) {
@@ -53,6 +53,9 @@ export class LoginPage {
   }
 
   async verifyToastError(expectedMessage) {
-    await expect(this.toastErrorMsg).toHaveText(expectedMessage);
+    const toast = this.page.getByRole("listitem");
+    await expect(toast).toBeVisible();
+    await expect(toast).toHaveText(expectedMessage);
+    await expect(toast).toBeHidden({ timeout: 5000 });
   }
 }

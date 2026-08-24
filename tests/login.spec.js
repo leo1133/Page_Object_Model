@@ -36,7 +36,9 @@ test.describe("Login & Authentication Tests", () => {
   });
 
   test("Case 4: Test nhập email là ký tự đặc biệt", async ({ page }) => {
-    await loginPage.accountInput.fill(loginData.validateEmail.specialCharacters);
+    await loginPage.accountInput.fill(
+      loginData.validateEmail.specialCharacters,
+    );
     await expect(loginPage.accountInput).toHaveValue(
       loginData.validateEmail.specialCharacters,
     );
@@ -148,14 +150,14 @@ test.describe("Login & Authentication Tests", () => {
   test("Case 18: Để trống email", async ({ page }) => {
     await loginPage.login(
       loginData.validateEmail.emptyEmail,
-      loginData.credentials.validEmail.password,
+      loginData.credentials.password,
     );
     await loginPage.verifyAccountError(loginData.messages.accountRequired);
   });
 
   test("Case 19: Để trống mật khẩu", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.validEmail.account,
+      loginData.credentials.account,
       loginData.validatePassword.emptyPassword,
     );
     await loginPage.verifyPasswordError(loginData.messages.passwordRequired);
@@ -172,53 +174,66 @@ test.describe("Login & Authentication Tests", () => {
 
   test("Case 21: Nhập sai email", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.invalidEmail.account,
-      loginData.credentials.validEmail.password,
+      loginData.credentials.wrongEmail,
+      loginData.credentials.password,
     );
-    await loginPage.verifyToastError(loginData.messages.invalidCredentials);
+    await expect(
+      page
+        .getByRole("listitem")
+        .filter({ hasText: loginData.messages.invalidCredentials }),
+    ).toBeVisible();
   });
 
   test("Case 22: Đăng nhập sai password", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.validEmail.account,
-      loginData.credentials.invalidPassword.password,
+      loginData.credentials.account,
+      loginData.credentials.wrongPassword,
     );
-    await loginPage.verifyToastError(loginData.messages.invalidCredentials);
+    await expect(
+      page
+        .getByRole("listitem")
+        .filter({ hasText: loginData.messages.invalidCredentials }),
+    ).toBeVisible();
   });
 
   test("Case 23: Đăng nhập sai cả email và password", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.invalidEmail.account,
-      loginData.credentials.invalidPassword.password,
+      loginData.credentials.wrongEmail,
+      loginData.credentials.wrongPassword,
     );
-    await loginPage.verifyToastError(loginData.messages.invalidCredentials);
+    await expect(
+      page
+        .getByRole("listitem")
+        .filter({ hasText: loginData.messages.invalidCredentials }),
+    ).toBeVisible();
+    // await loginPage.verifyToastError(loginData.messages.invalidCredentials);
   });
 
   test("Case 24: Đăng nhập thành công với email", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.validEmail.account,
-      loginData.credentials.validEmail.password,
+      loginData.credentials.account,
+      loginData.credentials.password,
     );
 
     // Xác nhận đã chuyển hướng vào trang Admin thành công
     await expect(
       page
         .getByRole("listitem")
-        .filter({ hasText: loginData.credentials.validEmail.textLoginSuccess }),
+        .filter({ hasText: loginData.credentials.textLoginSuccess }),
     ).toBeVisible();
   });
 
   test("Case 25: Đăng nhập thành công với ID", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.validID.account,
-      loginData.credentials.validID.password,
+      loginData.credentials.accountId,
+      loginData.credentials.password,
     );
 
     // Xác nhận đã chuyển hướng vào trang Admin thành công
     await expect(
       page
         .getByRole("listitem")
-        .filter({ hasText: loginData.credentials.validID.textLoginSuccess }),
+        .filter({ hasText: loginData.credentials.textLoginSuccess }),
     ).toBeVisible();
   });
 

@@ -1,10 +1,3 @@
-import dotenv from "dotenv";
-import path from "path";
-
-// Tải trực tiếp biến môi trường dựa trên ENV truyền vào hoặc mặc định là 'dev'
-const ENV = process.env.ENV || "dev";
-dotenv.config({ path: path.resolve(process.cwd(), `.env.${ENV}`) });
-
 export const loginData = {
   url: "/sign-in",
 
@@ -20,6 +13,9 @@ export const loginData = {
     title: "パスワード忘れ",
   },
 
+  showToastMgs: {
+    msg: "listitem",
+  },
   // validate email
   validateEmail: {
     emptyEmail: "",
@@ -47,27 +43,13 @@ export const loginData = {
   },
 
   // Tài khoản test
-  get credentials() {
-    return {
-      validEmail: {
-        account: process.env.EMAIL,
-        password: process.env.PASSWORD,
-        textLoginSuccess: "ホーム",
-      },
-      validID: {
-        account: process.env.ID,
-        password: process.env.PASSWORD,
-        textLoginSuccess: "ホーム",
-      },
-      invalidEmail: {
-        account: "admin1@admin.com",
-        password: process.env.PASSWORD,
-      },
-      invalidPassword: {
-        account: process.env.EMAIL,
-        password: "12345678",
-      },
-    };
+  credentials: {
+    account: process.env.EMAIL,
+    password: process.env.PASSWORD,
+    textLoginSuccess: "ホーム",
+    accountId: process.env.ID,
+    wrongPassword: "12345678",
+    wrongEmail: "admin1@gmail.com",
   },
 
   // Message lỗi
@@ -75,6 +57,6 @@ export const loginData = {
     accountRequired: "メール/IDは空欄にできません。",
     passwordRequired: "パスワードは空欄にできません。",
     invalidCredentials:
-      "メールアドレス・IDまたはパスワード一致しません。もう一度入力してください。",
-  }
+      "メールアドレス・IDまたはパスワードが一致しません。もう一度入力してください。",
+  },
 };
