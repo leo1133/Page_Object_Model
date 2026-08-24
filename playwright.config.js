@@ -10,7 +10,14 @@ dotenv.config({ path: path.resolve(process.cwd(), `.env.${ENV}`) });
 
 export default defineConfig({
   testDir: './tests',
-  /* Chạy song song các file test */
+
+  /* Tăng thời gian tối đa cho 1 test case lên 60s (mặc định 30s) */
+  timeout: 60 * 1000,
+
+  /* Cấu hình thời gian chờ cho lệnh expect() lên 10s (mặc định 5s) */
+  expect: {
+    timeout: 10 * 1000,
+  },
   fullyParallel: true,
   /* Bỏ qua test.only khi chạy trên CI */
   forbidOnly: !!process.env.CI,

@@ -155,7 +155,7 @@ test.describe("Login & Authentication Tests", () => {
 
   test("Case 19: Để trống mật khẩu", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.validEmail.email,
+      loginData.credentials.validEmail.account,
       loginData.validatePassword.emptyPassword,
     );
     await loginPage.verifyPasswordError(loginData.messages.passwordRequired);
@@ -172,7 +172,7 @@ test.describe("Login & Authentication Tests", () => {
 
   test("Case 21: Nhập sai email", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.invalidEmail.email,
+      loginData.credentials.invalidEmail.account,
       loginData.credentials.validEmail.password,
     );
     await loginPage.verifyToastError(loginData.messages.invalidCredentials);
@@ -180,7 +180,7 @@ test.describe("Login & Authentication Tests", () => {
 
   test("Case 22: Đăng nhập sai password", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.validEmail.email,
+      loginData.credentials.validEmail.account,
       loginData.credentials.invalidPassword.password,
     );
     await loginPage.verifyToastError(loginData.messages.invalidCredentials);
@@ -188,7 +188,7 @@ test.describe("Login & Authentication Tests", () => {
 
   test("Case 23: Đăng nhập sai cả email và password", async ({ page }) => {
     await loginPage.login(
-      loginData.credentials.invalidEmail.email,
+      loginData.credentials.invalidEmail.account,
       loginData.credentials.invalidPassword.password,
     );
     await loginPage.verifyToastError(loginData.messages.invalidCredentials);
