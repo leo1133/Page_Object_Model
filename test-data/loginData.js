@@ -46,7 +46,7 @@ export const loginData = {
   credentials: {
     account: process.env.EMAIL,
     password: process.env.PASSWORD,
-    textLoginSuccess: "ホーム",
+    textLoginSuccess: "Surreal Dolls - ダッシュボード",
     accountId: process.env.ID,
     wrongPassword: "12345678",
     wrongEmail: "admin1@gmail.com",

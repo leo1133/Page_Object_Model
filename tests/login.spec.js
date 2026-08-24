@@ -177,11 +177,7 @@ test.describe("Login & Authentication Tests", () => {
       loginData.credentials.wrongEmail,
       loginData.credentials.password,
     );
-    await expect(
-      page
-        .getByRole("listitem")
-        .filter({ hasText: loginData.messages.invalidCredentials }),
-    ).toBeVisible();
+    await loginPage.verifyToastError(loginData.messages.invalidCredentials);
   });
 
   test("Case 22: Đăng nhập sai password", async ({ page }) => {
@@ -189,11 +185,7 @@ test.describe("Login & Authentication Tests", () => {
       loginData.credentials.account,
       loginData.credentials.wrongPassword,
     );
-    await expect(
-      page
-        .getByRole("listitem")
-        .filter({ hasText: loginData.messages.invalidCredentials }),
-    ).toBeVisible();
+    await loginPage.verifyToastError(loginData.messages.invalidCredentials);
   });
 
   test("Case 23: Đăng nhập sai cả email và password", async ({ page }) => {
@@ -201,12 +193,7 @@ test.describe("Login & Authentication Tests", () => {
       loginData.credentials.wrongEmail,
       loginData.credentials.wrongPassword,
     );
-    await expect(
-      page
-        .getByRole("listitem")
-        .filter({ hasText: loginData.messages.invalidCredentials }),
-    ).toBeVisible();
-    // await loginPage.verifyToastError(loginData.messages.invalidCredentials);
+    await loginPage.verifyToastError(loginData.messages.invalidCredentials);
   });
 
   test("Case 24: Đăng nhập thành công với email", async ({ page }) => {
@@ -216,11 +203,7 @@ test.describe("Login & Authentication Tests", () => {
     );
 
     // Xác nhận đã chuyển hướng vào trang Admin thành công
-    await expect(
-      page
-        .getByRole("listitem")
-        .filter({ hasText: loginData.credentials.textLoginSuccess }),
-    ).toBeVisible();
+    await loginPage.verifyLoginSuccess(loginData.credentials.textLoginSuccess);
   });
 
   test("Case 25: Đăng nhập thành công với ID", async ({ page }) => {
@@ -228,13 +211,8 @@ test.describe("Login & Authentication Tests", () => {
       loginData.credentials.accountId,
       loginData.credentials.password,
     );
-
     // Xác nhận đã chuyển hướng vào trang Admin thành công
-    await expect(
-      page
-        .getByRole("listitem")
-        .filter({ hasText: loginData.credentials.textLoginSuccess }),
-    ).toBeVisible();
+    await loginPage.verifyLoginSuccess(loginData.credentials.textLoginSuccess);
   });
 
   test("Case 26: Kiểm tra khi click hyperlink Forgot password", async ({

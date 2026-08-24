@@ -53,9 +53,14 @@ export class LoginPage {
   }
 
   async verifyToastError(expectedMessage) {
-    const toast = this.page.getByRole("listitem");
+    const toast = this.page
+      .getByRole(loginData.showToastMgs.msg)
+      .filter({ hasText: loginData.messages.invalidCredentials });
     await expect(toast).toBeVisible();
-    await expect(toast).toHaveText(expectedMessage);
     await expect(toast).toBeHidden({ timeout: 5000 });
+  }
+  async verifyLoginSuccess(expectedMessage) {
+    await expect(this.page).toHaveURL(process.env.BASE_URL + "/");
+    await expect(this.page).toHaveTitle(expectedMessage);
   }
 }
