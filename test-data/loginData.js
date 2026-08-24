@@ -1,7 +1,7 @@
 // test-data/loginData.js
 
 export const loginData = {
-  baseUrl: "/sign-in",
+  url: "/sign-in",
 
   // Quản lý các chuỗi văn bản trên giao diện (UI Labels & Messages)
   items: {
@@ -44,31 +44,31 @@ export const loginData = {
   // Tài khoản test
   credentials: {
     validEmail: {
-      email: "admin@admin.com",
-      password: "!Ch4ng3Th1sP4ssW0rd!",
+      account: process.env.EMAIL,
+      password: process.env.PASSWORD,
       textLoginSuccess: "ホーム",
     },
 
     validID: {
-      ID: "admin",
-      password: "!Ch4ng3Th1sP4ssW0rd!",
+      account: process.env.ID,
+      password: process.env.PASSWORD,
       textLoginSuccess: "ホーム",
     },
 
     invalidEmail: {
-      email: "admin1@admin.com",
-      password: "!Ch4ng3Th1sP4ssW0rd!",
+      account: "admin1@admin.com",
+      password: process.env.PASSWORD,
     },
 
     invalidPassword: {
-      email: "admin@admin.com",
+      account: process.env.EMAIL,
       password: "12345678",
     },
   },
 
   // Message lỗi
   messages: {
-    emailRequired: "メール/IDは空欄にできません。",
+    accountRequired: "メール/IDは空欄にできません。",
     passwordRequired: "パスワードは空欄にできません。",
     invalidCredentials:
       "メールアドレス・IDまたはパスワードが一致しません。もう一度入力してください。",

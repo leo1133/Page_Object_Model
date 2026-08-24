@@ -9,7 +9,7 @@ export class LoginPage {
     this.page = page;
 
     // Form Inputs & Links
-    this.emailInput = page.getByRole("textbox", {
+    this.accountInput = page.getByRole("textbox", {
       name: loginData.items.email,
     });
     this.passwordInput = page.getByRole("textbox", {
@@ -23,19 +23,19 @@ export class LoginPage {
     });
 
     // --- message errors ---
-    this.emailErrorMsg = page.getByText(loginData.messages.emailRequired);
+    this.accountErrorMsg = page.getByText(loginData.messages.accountRequired);
     this.passwordErrorMsg = page.getByText(loginData.messages.passwordRequired);
     this.toastErrorMsg = page.getByText(loginData.messages.invalidCredentials);
   }
   // --- Actions ---
   async goto() {
-    await this.page.goto(loginData.baseUrl);
+    await this.page.goto(loginData.url, { waitUntil: "domcontentloaded" });
   }
 
-  async login(email, password) {
+  async login(account, password) {
     // Dùng undefined để vẫn nhận giá trị chuỗi rỗng ''
-    if (email !== undefined) {
-      await this.emailInput.fill(email);
+    if (account !== undefined) {
+      await this.accountInput.fill(account);
     }
     if (password !== undefined) {
       await this.passwordInput.fill(password);
@@ -44,8 +44,8 @@ export class LoginPage {
   }
 
   // --- Assertions ---
-  async verifyEmailError(expectedMessage) {
-    await expect(this.emailErrorMsg).toHaveText(expectedMessage);
+  async verifyAccountError(expectedMessage) {
+    await expect(this.accountErrorMsg).toHaveText(expectedMessage);
   }
 
   async verifyPasswordError(expectedMessage) {

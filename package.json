@@ -4,19 +4,21 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "codegen": "npx playwright codegen https://suriaru:suriaru@admin-dev.surrealdolls.com/sign-in",
-    "test": "npx playwright test",
-    "report": "npx playwright show-report",
-    "test:debug": "npx playwright test --debug",
-    "test:ui": "npx playwright test --ui",
-    "test:ui:debug": "npx playwright test --ui --debug"
+    "codegen:dev": "ENV=dev npx playwright codegen https://suriaru:suriaru@admin-dev.surrealdolls.com/sign-in",
+    "codegen:stg": "ENV=staging npx playwright codegen https://suriaru:suriaru@admin-stg.surrealdolls.com/sign-in",
+    "test:dev": "ENV=dev npx playwright test",
+    "test:stg": "ENV=staging npx playwright test",
+    "test:ui:dev": "ENV=dev npx playwright test --ui",
+    "test:ui:stg": "ENV=staging npx playwright test --ui",
+    "report": "npx playwright show-report"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@playwright/test": "^1.62.1",
-    "@types/node": "^26.2.0"
+    "@types/node": "^26.2.0",
+    "dotenv": "^17.4.2"
   }
 }
